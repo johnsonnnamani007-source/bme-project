@@ -1,115 +1,102 @@
 import Link from "next/link";
+import PricingTable from "./components/pricing-table";
+import { SiteFooter, SiteHeader } from "./components/site-chrome";
+import { getPublicSiteContent } from "../lib/site-content";
 
-const programs = [
-  { number: "01", title: "Aerobics", text: "Get your heart moving, build stamina, and find joy in moving together.", link: "Move with us" },
-  { number: "02", title: "Strength", text: "Build practical strength at your pace, with guidance for every level.", link: "Build strength" },
-  { number: "03", title: "Yoga", text: "Make time for mobility, balance, breath, and a calmer mind.", link: "Find your balance" },
-  { number: "04", title: "BME Talks", text: "Learn the essentials of training, recovery, and habits that support wellbeing.", link: "Learn with BME" },
-];
-
-export default function Home() {
+export default async function Home() {
+  const content = await getPublicSiteContent();
+  const { home, settings } = content;
   return (
     <main>
-      <header className="nav-shell">
-        <Link className="brand" href="/" aria-label="BME home">BME<span>.</span></Link>
-        <nav aria-label="Primary navigation">
-          <Link href="#programs">Programs</Link>
-          <Link href="#approach">Our approach</Link>
-          <Link href="#education">BME Talks</Link>
-          <Link href="#shop">Shop</Link>
-          <Link href="#about">About</Link>
-          <Link href="#contact">Contact</Link>
-        </nav>
-        <div className="nav-actions">
-          <Link className="login" href="/login">Log in</Link>
-          <Link className="nav-cta" href="/sign-up">Join BME</Link>
-        </div>
-        <details className="mobile-menu">
-          <summary aria-label="Open navigation menu"><span /><span /><span /></summary>
-          <nav className="mobile-links" aria-label="Mobile navigation">
-            <Link href="#programs">Programs</Link>
-            <Link href="#approach">Our approach</Link>
-            <Link href="#education">BME Talks</Link>
-            <Link href="#shop">Shop</Link>
-            <Link href="#about">About</Link>
-            <Link href="#contact">Contact</Link>
-            <Link href="/login">Log in</Link>
-            <Link href="/sign-up">Join BME</Link>
-          </nav>
-        </details>
-      </header>
+      <SiteHeader />
 
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow"><span /> Body · Mind · Energy</p>
-          <h1>Move with<br /><em>purpose.</em></h1>
-          <p className="hero-text">Fitness and wellbeing for real life. Move more, feel stronger, ease your mind, and build healthy habits that stay with you.</p>
+          <p className="eyebrow"><span /> {home.hero.eyebrow}</p>
+          <h1>{home.hero.title}<br /><em>{home.hero.accent}</em></h1>
+          <p className="hero-text">{home.hero.lead}</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="#programs">Explore BME <b>↗</b></Link>
-            <Link className="button button-ghost" href="#approach">Our approach</Link>
+            <Link className="button button-primary" href={home.hero.primaryHref}>{home.hero.primaryLabel} <b>↗</b></Link>
+            <Link className="button button-ghost" href={home.hero.secondaryHref}>{home.hero.secondaryLabel}</Link>
           </div>
         </div>
-        <div className="hero-visual" role="img" aria-label="People moving and training in a gym">
+        <div className="hero-visual">
+          <img className="hero-background-image" src={home.hero.imageUrl} alt="People moving and training in a gym" />
           <div className="hero-badge"><strong>BME</strong><span>Strength for<br />all of life</span></div>
         </div>
       </section>
 
       <section className="pillars" id="programs">
         <div className="section-heading">
-          <p>Find your way in</p>
-          <h2>Move more.<br />Feel more you.</h2>
+          <p>{home.programs.eyebrow}</p>
+          <h2>{home.programs.title}</h2>
         </div>
+        <p className="schedule-banner">{home.programs.scheduleLabel} <strong>{home.programs.scheduleTime}</strong></p>
         <div className="program-grid">
-          {programs.map((program) => (
+          {home.programs.items.map((program) => (
             <article className="program-card" key={program.number}>
               <span className="program-number">{program.number}</span>
               <div>
                 <h3>{program.title}</h3>
                 <p>{program.text}</p>
-                <Link href={program.number === "04" ? "#education" : "#approach"}>{program.link} <span>→</span></Link>
+                <Link href={program.href}>{program.link} <span>→</span></Link>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="coaches" id="approach">
+      <section className="membership-section" id="membership">
+        <div className="section-heading">
+          <p>{home.membership.eyebrow}</p>
+          <h2>{home.membership.title}</h2>
+        </div>
+        <PricingTable
+          items={content.membershipPlans}
+          whatsappNumber={settings.whatsapp}
+          actionLabel="Subscribe via WhatsApp"
+        />
+        <p className="pricing-note">Membership plans are requested through WhatsApp. BME confirms availability and payment; currency conversions are estimates, and this website does not collect payment.</p>
+        <Link className="education-link" href="/membership">Membership details <span>↗</span></Link>
+      </section>
+
+      <section className="coaches" id="coach">
         <div>
-          <p className="eyebrow"><span /> Progress for real life</p>
-          <h2>Small steps.<br />Stronger habits.</h2>
+          <p className="eyebrow"><span /> {home.coach.eyebrow}</p>
+          <h2>{home.coach.title}</h2>
         </div>
         <div className="coach-copy">
-          <p>There is no one-size-fits-all path to feeling well. Start where you are, learn what works for you, and keep building a routine that can grow with your life.</p>
-          <Link className="button button-primary" href="#programs">Find your starting point <b>↗</b></Link>
+          <p>{home.coach.text}</p>
+          <Link className="button button-primary" href="/coach">Book a coach <b>↗</b></Link>
         </div>
       </section>
 
       <section className="pillars" id="education">
         <div className="section-heading">
-          <p>Knowledge you can use</p>
-          <h2>Good health grows<br />with understanding.</h2>
+          <p>{home.education.eyebrow}</p>
+          <h2>{home.education.title}</h2>
         </div>
-        <p className="education-copy">BME Talks and practical gym education make it easier to understand your training, care for your wellbeing, and make informed choices—one useful lesson at a time.</p>
-        <Link className="education-link" href="#about">Discover what BME stands for <span>↗</span></Link>
+        <p className="education-copy">{home.education.text}</p>
+        <Link className="education-link" href="/education">{home.education.linkLabel} <span>↗</span></Link>
       </section>
 
       <section className="coaches" id="shop">
         <div>
-          <p className="eyebrow"><span /> The BME shop</p>
-          <h2>Tools for your<br />wellbeing journey.</h2>
+          <p className="eyebrow"><span /> {home.shop.eyebrow}</p>
+          <h2>{home.shop.title}</h2>
         </div>
         <div className="coach-copy">
-          <p>We’re putting together a collection of practical BME gear and resources to support your movement, training, and healthy habits. The shop is coming soon.</p>
-          <Link className="button button-primary" href="#programs">Explore BME programs <b>↗</b></Link>
+          <p>{home.shop.text}</p>
+          <Link className="button button-primary" href="/shop">{home.shop.linkLabel} <b>↗</b></Link>
         </div>
       </section>
 
       <section className="pillars member-section" id="members">
         <div className="section-heading">
-          <p>Your BME community</p>
-          <h2>Your BME<br />account.</h2>
+          <p>{home.members.eyebrow}</p>
+          <h2>{home.members.title}</h2>
         </div>
-        <p className="education-copy">Create an account to access your private member area, or log in if you’re already part of BME.</p>
+        <p className="education-copy">{home.members.text}</p>
         <div className="member-actions">
           <Link className="button button-primary" href="/sign-up">Create an account <b>↗</b></Link>
           <Link className="button button-ghost" href="/login">Log in</Link>
@@ -117,36 +104,49 @@ export default function Home() {
       </section>
 
       <section className="about" id="about">
-        <p className="eyebrow"><span /> Body · Mind · Energy</p>
+        <p className="eyebrow"><span /> {home.about.eyebrow}</p>
         <div className="about-grid">
-          <h2>Wellbeing is<br />the <em>whole picture.</em></h2>
+          <h2>{home.about.title}</h2>
           <div className="about-copy">
-            <p><strong>Body.</strong> Build strength, improve mobility, and support your fitness through aerobics and strength training.</p>
-            <p><strong>Mind.</strong> Reduce stress, find balance through yoga, and learn practical ways to care for your wellbeing.</p>
-            <p><strong>Energy.</strong> Develop healthy habits and sustainable routines that help you feel ready for everyday life.</p>
+            {home.about.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </div>
       </section>
 
       <section className="contact-section" id="contact">
         <div>
-          <p className="eyebrow"><span /> Start a conversation</p>
-          <h2>We’re here to help<br />you find your next step.</h2>
+          <p className="eyebrow"><span /> {home.contact.eyebrow}</p>
+          <h2>{home.contact.title}</h2>
         </div>
         <div className="contact-copy">
-          <p>Whether you’re new to fitness or building on what you already know, explore BME programs and wellness talks to find a place to begin.</p>
+          <p>{home.contact.text}</p>
+          <address className="contact-details">
+            <a href={`tel:${settings.phone}`}>{settings.phone}</a>
+            <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            <span>{settings.address}</span>
+          </address>
           <div className="hero-actions">
-            <Link className="button button-primary" href="#programs">Explore programs <b>↗</b></Link>
-            <Link className="button button-ghost" href="#education">Explore BME Talks</Link>
+            <Link className="button button-primary" href="/fitness">Explore fitness <b>↗</b></Link>
+            <Link className="button button-ghost" href="/contact">Contact BME</Link>
           </div>
         </div>
       </section>
 
-      <footer>
-        <Link className="brand brand-footer" href="/">BME<span>.</span></Link>
-        <p>Move well. Feel well. Live well.</p>
-        <p>© {new Date().getFullYear()} BME</p>
-      </footer>
+      <section className="pillars ecosystem-section">
+        <div className="section-heading">
+          <p>{home.ecosystem.eyebrow}</p>
+          <h2>{home.ecosystem.title}</h2>
+        </div>
+        <div className="ecosystem-grid">
+          {home.ecosystem.items.map((item) => (
+            <Link href={item.href} key={item.href}>
+              <strong>{item.title}</strong><span>{item.text} ↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <SiteFooter tagline={settings.tagline} />
     </main>
   );
 }

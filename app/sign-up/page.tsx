@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { signUp } from "../actions/auth";
+import BmeLogo from "../components/bme-logo";
 import { getSupabaseConfig } from "../../lib/supabase/config";
 
 export const dynamic = "force-dynamic";
@@ -20,13 +21,13 @@ export default function SignUpPage({ searchParams }: SignUpPageProps) {
         : searchParams.error === "invalid"
           ? "Enter your name, a valid email address, and a password."
           : searchParams.error === "signup"
-            ? "We couldn’t create your account. Check your details and try again."
+          ? "Supabase couldn’t create your account. Check the email, password requirements, and whether email sign-ups are enabled. The dev-server terminal has the specific error."
             : null;
 
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="signup-title">
-        <Link className="brand auth-brand" href="/" aria-label="BME home">BME<span>.</span></Link>
+        <Link className="brand auth-brand" href="/" aria-label="BME home"><BmeLogo /></Link>
         <p className="eyebrow"><span /> Begin your BME journey</p>
         <h1 id="signup-title">Join BME.</h1>
         <p className="auth-intro">Create your member account and take your next step toward a stronger body, calmer mind, and lasting energy.</p>

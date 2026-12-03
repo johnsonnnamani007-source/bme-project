@@ -4,15 +4,23 @@ import { createSupabaseServerClient } from "../../../lib/supabase/server";
 
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
+  const isPasswordResetFlow = request.nextUrl.searchParams.get("next") === "/reset-password";
+  const nextPath = isPasswordResetFlow ? "/reset-password" : "/account";
   if (!code || !getSupabaseConfig()) {
-    return NextResponse.redirect(new URL("/login?error=callback", request.url));
+    const errorPath = isPasswordResetFlow
+      ? "/forgot-password?error=callback"
+      : "/login?error=callback";
+    return NextResponse.redirect(new URL(errorPath, request.url));
   }
 
   const supabase = await createSupabaseServerClient({ writable: true });
   const { error } = await supabase.auth.exchangeCodeForSession(code);
   if (error) {
-    return NextResponse.redirect(new URL("/login?error=callback", request.url));
+    const errorPath = isPasswordResetFlow
+      ? "/forgot-password?error=callback"
+      : "/login?error=callback";
+    return NextResponse.redirect(new URL(errorPath, request.url));
   }
 
-  return NextResponse.redirect(new URL("/account", request.url));
+  return NextResponse.redirect(new URL(nextPath, request.url));
 }
