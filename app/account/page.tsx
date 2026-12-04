@@ -191,7 +191,7 @@ export default async function AccountPage({ searchParams = {} }: AccountPageProp
         <p className="account-email">Signed in as {user.email ?? "your BME account"}.</p>
         <p className="account-intro">Your membership, training profile, and workout tools—together in one private space.</p>
 
-        {searchParams.error === "admin" && <p className="account-notice account-notice-error" role="alert">Your account does not have permission to manage the shop.</p>}
+        {searchParams.error === "admin" && <p className="account-notice account-notice-error" role="alert">Your account does not have admin access yet. Ask the Supabase project owner to run the one-time role grant in <code>supabase/grant-admin-role.sql</code> for your sign-in email, then sign out and back in so the updated role reaches your session.</p>}
         {(searchParams.profile === "setup" || missingProfileTable) && (
           <p className="account-notice" role="status">The training profile needs its private Supabase table. Run <code>supabase/member-profiles.sql</code> in your Supabase SQL Editor, then save your profile.</p>
         )}

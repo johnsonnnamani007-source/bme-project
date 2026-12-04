@@ -39,7 +39,7 @@ The music shortcut opens YouTube Music separately. YouTube Music does not offer 
 
 Run `supabase/shop-management.sql` in the Supabase SQL Editor. It creates the product catalogue, seeds the current BME products and prices, creates the public product-image bucket, and applies row-level security so only admins can change products or upload images.
 
-Grant shop access only to trusted accounts by adding `"role": "admin"` to the user's **App Metadata** in Supabase Authentication → Users. Do not put this role in User Metadata; users can edit their own User Metadata. Sign out and back in after changing the role so the new claim is included in the session.
+Grant admin access only to trusted staff accounts. In `supabase/grant-admin-role.sql`, replace the example email with the exact Supabase Auth sign-in email, then run the script as the project owner in Supabase SQL Editor. It updates the protected `raw_app_meta_data` claim used by the website and its Row Level Security policies, and stops if the account does not exist. Do not grant the role through User Metadata; users can edit their own User Metadata. After a successful grant, the user must sign out and back in so the new claim is included in the session.
 
 Open `/admin/shop` to create products, edit descriptions and NGN prices, change display order, publish or hide items, and upload JPG, PNG, or WebP images up to 5 MB. Open `/admin/members` to review training profiles members choose to share. Product images are public for storefront display; uploads and catalogue changes are restricted to admins. No service-role key is needed in the website.
 
@@ -57,7 +57,7 @@ Membership prices are denominated in NGN. The site can display approximate conve
 
 ## Go-live checklist
 
-Before launch, apply the scripts from the `supabase` directory in the Supabase SQL Editor: `member-profiles.sql`, `member-memberships.sql` (rerun it to add workout types to attendance), `member-workouts.sql`, `member-data.sql`, `shop-management.sql`, and `site-content.sql`. Run `update-membership-plans.sql` afterward only if a `public` row already exists in `site_content`; without that row, the website uses its default plans. Grant the intended staff account the trusted `app_metadata.role = "admin"` claim, then sign out and back in.
+Before launch, apply the scripts from the `supabase` directory in the Supabase SQL Editor: `member-profiles.sql`, `member-memberships.sql` (rerun it to add workout types to attendance), `member-workouts.sql`, `member-data.sql`, `shop-management.sql`, and `site-content.sql`. Run `update-membership-plans.sql` afterward only if a `public` row already exists in `site_content`; without that row, the website uses its default plans. Run `update-fitness-programs.sql` after deploying the updated code if the `public` content row already exists, so the editable homepage and Fitness page show the current programme descriptions. Grant the intended staff account using `grant-admin-role.sql`, then have that user sign out and back in.
 
 ### Deploy this project to Vercel
 

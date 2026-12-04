@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CategoryPage, OfferingStatus } from "../components/site-chrome";
-import PhotoPlaceholder from "../components/photo-placeholder";
 import { getPublicSiteContent } from "../../lib/site-content";
+import { getBmeWhatsAppUrl } from "../../lib/contact";
 
 export const metadata: Metadata = {
   title: "Book a Coach | BME — Body Mind Energy",
@@ -9,6 +9,10 @@ export const metadata: Metadata = {
 
 export default async function CoachPage() {
   const { settings } = await getPublicSiteContent();
+  const coachingEnquiryUrl = getBmeWhatsAppUrl(
+    settings.whatsapp,
+    "Hello BME, I’d like to ask about coaching. My goal is [briefly describe your goal], and my preferred days/times are [add availability]. Please confirm the available coaching options and prices.",
+  );
   return (
     <CategoryPage
       pageKey="coach"
@@ -16,11 +20,6 @@ export default async function CoachPage() {
       title="Book a coach."
       lead="Personal coaching can help you create a more focused approach to training, movement, and healthy routines. Tell BME what you want to work on, and ask which services are currently available."
     >
-      <section className="coach-photo-section" aria-label="Coach photo placeholders">
-        <PhotoPlaceholder label="Personal fitness coach" className="coach-photo-placeholder" />
-        <PhotoPlaceholder label="Wellness coach" className="coach-photo-placeholder" />
-        <PhotoPlaceholder label="Group coach" className="coach-photo-placeholder" />
-      </section>
       <div className="content-card-grid">
         <article className="content-card">
           <OfferingStatus>Enquire</OfferingStatus>
@@ -52,7 +51,10 @@ export default async function CoachPage() {
       <p className="scope-note">Coaching is educational and fitness-focused, not medical diagnosis or treatment. Clinical services require appropriately qualified professionals.</p>
       <div className="category-cta">
         <p>Share your goals and preferred time. BME will confirm service availability and pricing.</p>
-        <a className="button button-primary" href={`mailto:${settings.email}?subject=Book%20a%20BME%20coach`}>Ask about coaching <b>↗</b></a>
+        <div className="member-actions">
+          <a className="button button-primary" href={coachingEnquiryUrl} target="_blank" rel="noopener noreferrer">Ask on WhatsApp <b>↗</b></a>
+          <a className="button button-ghost" href={`mailto:${settings.email}?subject=Book%20a%20BME%20coach`}>Email BME</a>
+        </div>
       </div>
     </CategoryPage>
   );

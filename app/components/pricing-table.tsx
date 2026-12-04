@@ -5,88 +5,6 @@ import { DEFAULT_MEMBERSHIP_PLANS, type PriceItem } from "../../lib/pricing";
 import { getBmeWhatsAppUrl } from "../../lib/contact";
 import PhotoPlaceholder from "./photo-placeholder";
 
-const localeCurrencyByRegion: Record<string, string> = {
-  AE: "AED",
-  AO: "AOA",
-  AR: "ARS",
-  AT: "EUR",
-  AU: "AUD",
-  BD: "BDT",
-  BE: "EUR",
-  BG: "EUR",
-  BA: "BAM",
-  BW: "BWP",
-  BR: "BRL",
-  CA: "CAD",
-  CH: "CHF",
-  CL: "CLP",
-  CN: "CNY",
-  CO: "COP",
-  CY: "EUR",
-  CZ: "CZK",
-  DE: "EUR",
-  DK: "DKK",
-  EG: "EGP",
-  EE: "EUR",
-  ET: "ETB",
-  ES: "EUR",
-  FI: "EUR",
-  FR: "EUR",
-  GB: "GBP",
-  GH: "GHS",
-  HK: "HKD",
-  HR: "EUR",
-  HU: "HUF",
-  ID: "IDR",
-  IL: "ILS",
-  IS: "ISK",
-  IT: "EUR",
-  IE: "EUR",
-  IN: "INR",
-  JP: "JPY",
-  KE: "KES",
-  KR: "KRW",
-  KW: "KWD",
-  LK: "LKR",
-  LT: "EUR",
-  LU: "EUR",
-  LV: "EUR",
-  MA: "MAD",
-  MT: "EUR",
-  MY: "MYR",
-  MX: "MXN",
-  MZ: "MZN",
-  MU: "MUR",
-  NG: "NGN",
-  NZ: "NZD",
-  NO: "NOK",
-  NL: "EUR",
-  PH: "PHP",
-  PK: "PKR",
-  PL: "PLN",
-  PT: "EUR",
-  QA: "QAR",
-  RO: "RON",
-  RU: "RUB",
-  RW: "RWF",
-  SA: "SAR",
-  SE: "SEK",
-  SI: "EUR",
-  SK: "EUR",
-  SN: "XOF",
-  SG: "SGD",
-  TN: "TND",
-  TH: "THB",
-  TR: "TRY",
-  TW: "TWD",
-  TZ: "TZS",
-  UA: "UAH",
-  UG: "UGX",
-  US: "USD",
-  ZM: "ZMW",
-  ZA: "ZAR",
-};
-
 type ExchangeRates = Record<string, number>;
 
 function isExchangeRates(value: unknown): value is ExchangeRates {
@@ -95,11 +13,6 @@ function isExchangeRates(value: unknown): value is ExchangeRates {
     && "NGN" in value
     && value.NGN === 1
     && Object.values(value).every((rate) => typeof rate === "number" && Number.isFinite(rate) && rate > 0);
-}
-
-function getPreferredCurrency() {
-  const region = navigator.language.match(/-([a-z]{2})(?:-|$)/i)?.[1].toUpperCase();
-  return region ? localeCurrencyByRegion[region] ?? "NGN" : "NGN";
 }
 
 function formatCurrency(amount: number, currency: string) {
@@ -114,7 +27,7 @@ type PricingTableProps = {
   items?: PriceItem[];
   gridClassName?: string;
   showImagePlaceholders?: boolean;
-  onAddToCart?: (productId: string) => void;
+  onAddToCart?: (productId: string, size?: string) => void;
   whatsappNumber?: string;
   actionLabel?: string;
 };
@@ -130,6 +43,7 @@ export default function PricingTable({
   const [rates, setRates] = useState<ExchangeRates | null>(null);
   const [currency, setCurrency] = useState("NGN");
   const [rateError, setRateError] = useState(false);
+  const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>({});
 
   useEffect(() => {
     let active = true;
@@ -151,8 +65,6 @@ export default function PricingTable({
       .then((loadedRates) => {
         if (active) {
           setRates(loadedRates);
-          const preferred = getPreferredCurrency();
-          setCurrency(loadedRates[preferred] ? preferred : "NGN");
         }
       })
       .catch(() => {
@@ -189,6 +101,7 @@ export default function PricingTable({
           ))}
         </select>
       </label>
+      <p className="currency-status">BME prices are set in NGN. Other currencies are estimates for display only.</p>
       <div className={`pricing-grid ${gridClassName}`.trim()}>
         {items.map((item) => {
           const rate = rates?.[currency];
@@ -211,8 +124,26 @@ export default function PricingTable({
               {item.description && <span className="pricing-product-description">{item.description}</span>}
               <strong>{converted === null ? "—" : formatCurrency(converted, currency)}</strong>
               {currency !== "NGN" && <span>{formatCurrency(item.amount, "NGN")} base price</span>}
+              {item.sizeOptions && item.sizeOptions.length > 0 && productId && (
+                <label className="product-size-select">
+                  Size
+                  <select
+                    value={selectedSizes[productId] ?? ""}
+                    onChange={(event) => setSelectedSizes((current) => ({ ...current, [productId]: event.target.value }))}
+                    aria-label={`Select size for ${item.name}`}
+                  >
+                    <option value="">Choose a size</option>
+                    {item.sizeOptions.map((size) => <option key={size} value={size}>{size}</option>)}
+                  </select>
+                </label>
+              )}
               {onAddToCart && productId && (
-                <button className="pricing-add-button" type="button" onClick={() => onAddToCart(productId)}>
+                <button
+                  className="pricing-add-button"
+                  type="button"
+                  disabled={Boolean(item.sizeOptions?.length && !selectedSizes[productId])}
+                  onClick={() => onAddToCart(productId, selectedSizes[productId])}
+                >
                   Add to cart <b aria-hidden="true">+</b>
                 </button>
               )}

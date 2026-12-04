@@ -24,9 +24,9 @@ export default async function MembershipPage() {
       />
       <p className="pricing-note">NGN is the base currency. Other currencies are indicative estimates using current exchange rates. The button sends a plan request to BME on WhatsApp; BME confirms availability and payment. No online payment is collected yet.</p>
       <section className="category-subsection">
-        <p className="eyebrow"><span /> Membership options</p>
-        <h2>Access that fits your schedule.</h2>
-        <p className="category-subsection-copy">The plans below use the published rates. Flexible-day plans must be used within their stated selection window; contact BME to confirm dates and availability.</p>
+        <p className="eyebrow"><span /> Straightforward gym access</p>
+        <h2>Choose your time. Confirm your start date.</h2>
+        <p className="category-subsection-copy">Plans differ by how long you can access the gym and whether your visits are consecutive or flexible. Ask BME to confirm the dates and current group-session timetable before you pay.</p>
         <ul className="catalogue-list">
           <li>Daily — 24-hour access <OfferingStatus>₦1,500</OfferingStatus></li>
           <li>7 days — flexible access within two weeks <OfferingStatus>₦6,000</OfferingStatus></li>
@@ -39,9 +39,9 @@ export default async function MembershipPage() {
         <p className="category-subsection-copy">A calendar-month plan runs to the same date in the following month (for example, 1 January to 1 February). The flexible plans allow the stated number of access days to be selected inside their two-week or two-month window. Confirm the schedule and dates with BME before visiting.</p>
       </section>
       <section className="category-feature">
-        <h2>Your membership, your next step.</h2>
-        <p>BME members can create an account to manage their profile, view their membership pass and status, and track workouts. A WhatsApp plan request is not an active subscription; BME confirms availability and payment, then an administrator updates the member record.</p>
-        <p>Online payment and automatic renewals are not active yet. Membership status is activated only after BME confirms payment.</p>
+        <h2>What membership includes.</h2>
+        <p>Your selected plan gives you the stated period or number of gym access days. Once BME confirms your payment and activates your record, your member account can show your pass and membership status; workout tracking is also available in the account.</p>
+        <p>A plan request does not book a specific class, coaching appointment, or visit date. Confirm class availability and flexible-day dates directly with BME. Online card checkout and automatic renewals are not active; BME confirms bank-transfer instructions after confirming your request.</p>
       </section>
       <div className="category-cta">
         <p>Start by creating an account, or contact BME to confirm membership details and payment arrangements.</p>

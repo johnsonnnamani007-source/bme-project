@@ -21,7 +21,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="hero-visual">
-          <img className="hero-background-image" src={home.hero.imageUrl} alt="People moving and training in a gym" />
+          <img className="hero-background-image" src="/images/bme-home-movement-pattern.jpeg" alt="BME movement and fitness illustrations in copper on black" />
           <div className="hero-badge"><strong>BME</strong><span>Strength for<br />all of life</span></div>
         </div>
       </section>

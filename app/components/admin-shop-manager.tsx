@@ -34,7 +34,7 @@ function ProductEditor({ product }: { product: ShopProductView }) {
         </label>
         <label>
           Description
-          <textarea name="description" defaultValue={product.description} maxLength={1000} rows={3} />
+          <textarea name="description" defaultValue={product.description} maxLength={1000} rows={3} placeholder="Describe the product, fabric or material, fit, care, and any useful details." />
         </label>
         <div className="admin-product-fields">
           <label>
@@ -71,7 +71,7 @@ export default function AdminShopManager({ products }: AdminShopManagerProps) {
           </label>
           <label>
             Description
-            <textarea name="description" maxLength={1000} rows={3} />
+            <textarea name="description" maxLength={1000} rows={3} placeholder="Describe the product, fabric or material, fit, care, and any useful details." />
           </label>
           <div className="admin-product-fields">
             <label>

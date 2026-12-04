@@ -4,21 +4,22 @@ import { getPublicSiteContent, type SitePageKey } from "../../lib/site-content";
 import BmeLogo from "./bme-logo";
 
 const primaryNavigation = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/fitness", label: "Fitness" },
   { href: "/wellness", label: "Wellness" },
+  { href: "/coach", label: "Talk to a coach" },
+  { href: "/membership", label: "Membership" },
+  { href: "/corporate-wellness", label: "Corporate wellness" },
+  { href: "/talks", label: "BME Talks" },
   { href: "/shop", label: "Shop" },
-  { href: "/education", label: "Education" },
-  { href: "/media", label: "Media" },
-  { href: "/community", label: "Community" },
 ];
 
 const moreNavigation = [
-  { href: "/membership", label: "Membership" },
-  { href: "/coach", label: "Book a coach" },
   { href: "/online-programmes", label: "Online programmes" },
-  { href: "/talks", label: "BME Talks" },
-  { href: "/corporate-wellness", label: "Corporate wellness" },
-  { href: "/about", label: "About BME" },
+  { href: "/community", label: "Community" },
+  { href: "/education", label: "Education" },
+  { href: "/media", label: "Media" },
   { href: "/contact", label: "Contact" },
 ];
 

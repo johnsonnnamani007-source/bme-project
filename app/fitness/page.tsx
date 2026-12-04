@@ -5,14 +5,8 @@ import { getPublicSiteContent } from "../../lib/site-content";
 
 export const metadata: Metadata = {
   title: "Fitness | BME — Body Mind Energy",
-  description: "Explore BME aerobics, strength training, yoga, and fitness coaching in Lagos.",
+  description: "Explore BME group aerobics, strength training, yoga and mobility, coaching enquiries, and simple gym membership plans in Lagos.",
 };
-
-const currentClasses = [
-  { title: "Aerobics", text: "A group movement session for getting active, building stamina, and enjoying exercise together. Contact BME for the session format and what to bring." },
-  { title: "Strength training", text: "A chance to work on practical strength and build confidence through regular training. Ask BME about the available equipment, coaching support, and starting options." },
-  { title: "Yoga", text: "A mindful movement practice with attention to flexibility, mobility, balance, and breath. Ask about beginner-friendly or private options." },
-];
 
 const otherFitness = [
   "Personal training and fitness assessments",
@@ -23,7 +17,7 @@ const otherFitness = [
 ];
 
 export default async function FitnessPage() {
-  const { home } = await getPublicSiteContent();
+  const { home, membershipPlans } = await getPublicSiteContent();
   return (
     <CategoryPage
       pageKey="fitness"
@@ -31,23 +25,40 @@ export default async function FitnessPage() {
       title="Build a stronger body."
       lead="Group fitness is one part of BME’s Body, Mind, Energy approach. Start with movement that fits your level and build sustainable routines over time."
     >
-      <p className="schedule-banner">Group sessions <strong>{home.programs.scheduleLabel}, {home.programs.scheduleTime}</strong></p>
+      <p className="schedule-banner">{home.programs.scheduleLabel} <strong>{home.programs.scheduleTime}</strong></p>
       <div className="content-card-grid">
-        {currentClasses.map((item, index) => (
+        {home.programs.items.map((item) => (
           <article className="content-card" key={item.title}>
-            <OfferingStatus>Available now</OfferingStatus>
-            <span>0{index + 1}</span>
+            <OfferingStatus>{item.href === "/coach" ? "Enquire" : "Available now"}</OfferingStatus>
+            <span>{item.number} · {item.href === "/coach" ? "PERSONAL COACHING" : "GROUP FITNESS"}</span>
             <h2>{item.title}</h2>
             <p>{item.text}</p>
+            <Link className="card-link" href={item.href}>{item.link} <span aria-hidden="true">→</span></Link>
           </article>
         ))}
       </div>
+      <section className="category-subsection">
+        <p className="eyebrow"><span /> Simple gym membership</p>
+        <h2>Choose the access plan that fits your routine.</h2>
+        <p className="category-subsection-copy">Every plan below is for gym access. Flexible plans let you choose your visit days within a set window; consecutive plans run continuously from the agreed start date.</p>
+        <div className="fitness-membership-grid">
+          {membershipPlans.map((plan) => (
+            <article className="fitness-membership-card" key={plan.name}>
+              <h3>{plan.name}</h3>
+              <strong>{new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(plan.amount)}</strong>
+              <p>{plan.description}</p>
+            </article>
+          ))}
+        </div>
+        <p className="membership-inclusion-note">Your plan sets the gym access period; it does not reserve a particular class or coaching appointment. Confirm the current timetable, available sessions, and dates with BME before visiting.</p>
+        <Link className="button button-primary fitness-plans-link" href="/membership">View membership details <b>↗</b></Link>
+      </section>
       <section className="category-subsection">
         <p className="eyebrow"><span /> A steady place to start</p>
         <h2>Build your routine one session at a time.</h2>
         <div className="prose-columns">
           <p>Starting a fitness routine can feel like a big change. BME’s group sessions create a regular time to move, practise, and build a habit. You can contact the team to discuss which session feels appropriate for your experience and goals.</p>
-          <p>Each class runs {home.programs.scheduleTime}. The exact class sequence, coach availability, capacity, and booking requirements should be confirmed with BME before attending.</p>
+          <p>Group sessions are listed for {home.programs.scheduleTime}. The exact activity schedule, coach availability, capacity, and booking requirements should be confirmed with BME before attending.</p>
         </div>
       </section>
       <section className="category-subsection">
@@ -64,7 +75,7 @@ export default async function FitnessPage() {
         <p>Every person’s starting point is different. If you have health concerns or need clinical advice, speak with a qualified health professional before changing your exercise routine.</p>
       </section>
       <div className="category-cta">
-        <p>View the listed membership rates, or create an account to send a class booking request. Requests are not confirmed reservations.</p>
+        <p>View all gym access plans or ask BME which activities are available on your preferred days. Enquiries are not confirmed reservations.</p>
         <div className="member-actions">
           <Link className="button button-primary" href="/membership">View membership <b>↗</b></Link>
           <Link className="button button-ghost" href="/coach">Ask about coaching</Link>

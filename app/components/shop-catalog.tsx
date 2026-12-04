@@ -12,22 +12,53 @@ type ShopCatalogProps = {
   catalogMessage?: string;
 };
 
-type Cart = Record<string, number>;
+type CartLine = { productId: string; size: string; quantity: number };
+type Cart = Record<string, CartLine>;
 
 const cartStorageKey = "bme-shop-cart";
 
-function readCart(value: unknown, productIds: Set<string>): Cart {
+const apparelSizes = ["XS", "S", "M", "L", "XL", "XXL"];
+
+function getSizeOptions(product: ShopProductView) {
+  const name = `${product.name} ${product.slug}`.toLowerCase();
+  if (/sock/.test(name)) return ["S/M", "L/XL"];
+  if (/short|hoodie|polo|shirt|tank|singlet|jogger|wear/.test(name)) return apparelSizes;
+  return undefined;
+}
+
+function getCartLineKey(productId: string, size: string) {
+  return size ? `${productId}::${size}` : productId;
+}
+
+function readCart(value: unknown, products: ShopProductView[]): Cart {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return {};
 
-  return Object.fromEntries(
-    Object.entries(value).filter(([id, quantity]) =>
-      productIds.has(id)
-      && typeof quantity === "number"
-      && Number.isInteger(quantity)
-      && quantity > 0
-      && quantity <= 99,
-    ),
-  );
+  const productsById = new Map(products.map((product) => [product.id, product]));
+  const cart: Cart = {};
+  for (const [key, entryValue] of Object.entries(value)) {
+    if (typeof entryValue === "number") {
+      const product = productsById.get(key);
+      if (product && !getSizeOptions(product) && Number.isInteger(entryValue) && entryValue > 0 && entryValue <= 99) {
+        cart[key] = { productId: key, size: "", quantity: entryValue };
+      }
+      continue;
+    }
+    if (typeof entryValue !== "object" || entryValue === null || !("productId" in entryValue) || !("size" in entryValue) || !("quantity" in entryValue)) continue;
+    const line = entryValue as { productId?: unknown; size?: unknown; quantity?: unknown };
+    if (typeof line.productId !== "string" || typeof line.size !== "string" || typeof line.quantity !== "number") continue;
+    const product = productsById.get(line.productId);
+    const sizes = product ? getSizeOptions(product) : undefined;
+    if (
+      !product
+      || key !== getCartLineKey(line.productId, line.size)
+      || (sizes ? !sizes.includes(line.size) : line.size !== "")
+      || !Number.isInteger(line.quantity)
+      || line.quantity < 1
+      || line.quantity > 99
+    ) continue;
+    cart[key] = { productId: line.productId, size: line.size, quantity: line.quantity };
+  }
+  return cart;
 }
 
 function formatNaira(amount: number) {
@@ -48,7 +79,7 @@ export default function ShopCatalog({ products, whatsappNumber, catalogMessage }
       const saved = window.localStorage.getItem(cartStorageKey);
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
-        setCart(readCart(parsed, new Set(products.map((product) => product.id))));
+        setCart(readCart(parsed, products));
       }
     } catch (error) {
       console.error("Could not restore the BME cart", error);
@@ -73,44 +104,63 @@ export default function ShopCatalog({ products, whatsappNumber, catalogMessage }
       id: product.id,
       name: product.name,
       amount: product.price_ngn,
-      description: product.description,
+      description: product.description || "Ask BME to confirm product details and current availability.",
       imageUrl: product.imageUrl,
+      sizeOptions: getSizeOptions(product),
     })),
     [products],
   );
 
-  const cartItems = products
-    .filter((product) => cart[product.id])
-    .map((product) => ({ product, quantity: cart[product.id] }));
-  const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-  const subtotal = cartItems.reduce((total, item) => total + item.product.price_ngn * item.quantity, 0);
+  const cartItems = Object.entries(cart)
+    .map(([key, line]) => ({
+      key,
+      line,
+      product: products.find((product) => product.id === line.productId),
+    }))
+    .filter((item): item is { key: string; line: CartLine; product: ShopProductView } => Boolean(item.product));
+  const itemCount = cartItems.reduce((total, item) => total + item.line.quantity, 0);
+  const subtotal = cartItems.reduce((total, item) => total + item.product.price_ngn * item.line.quantity, 0);
 
-  function addToCart(productId: string) {
-    setCart((current) => ({ ...current, [productId]: Math.min((current[productId] ?? 0) + 1, 99) }));
+  function addToCart(productId: string, size = "") {
+    const key = getCartLineKey(productId, size);
+    setCart((current) => ({
+      ...current,
+      [key]: {
+        productId,
+        size,
+        quantity: Math.min((current[key]?.quantity ?? 0) + 1, 99),
+      },
+    }));
     const product = products.find((item) => item.id === productId);
-    if (product) setCartNotice(`${product.name} added to your cart.`);
+    if (product) setCartNotice(`${product.name}${size ? ` (${size})` : ""} added to your cart.`);
   }
 
-  function changeQuantity(productId: string, delta: number) {
+  function changeQuantity(lineKey: string, delta: number) {
     setCart((current) => {
-      const nextQuantity = (current[productId] ?? 0) + delta;
+      const nextLine = current[lineKey];
+      if (!nextLine) return current;
+      const nextQuantity = nextLine.quantity + delta;
       if (nextQuantity < 1) {
         const next = { ...current };
-        delete next[productId];
+        delete next[lineKey];
         return next;
       }
-      return { ...current, [productId]: Math.min(nextQuantity, 99) };
+      return { ...current, [lineKey]: { ...nextLine, quantity: Math.min(nextQuantity, 99) } };
     });
   }
 
   const orderMessage = [
     "Hello BME, I’d like to order:",
-    ...cartItems.map(({ product, quantity }) => `- ${product.name} x${quantity} — ${formatNaira(product.price_ngn * quantity)}`),
+    ...cartItems.map(({ product, line }) => `- ${product.name}${line.size ? ` (size ${line.size})` : ""} x${line.quantity} — ${formatNaira(product.price_ngn * line.quantity)}`),
     `Estimated subtotal: ${formatNaira(subtotal)}`,
     "",
     "Please confirm current availability, sizes or options, delivery fee, and payment instructions. I have not paid online.",
   ].join("\n");
   const whatsappHref = getBmeWhatsAppUrl(whatsappNumber, orderMessage);
+  const transferHref = getBmeWhatsAppUrl(
+    whatsappNumber,
+    `${orderMessage}\n\nI would like to pay by bank transfer. Please confirm this order and send the official transfer details before I make any payment.`,
+  );
   const generalWhatsAppHref = getBmeWhatsAppUrl(whatsappNumber, "Hello BME, I’d like to ask about products in the shop.");
 
   return (
@@ -150,16 +200,16 @@ export default function ShopCatalog({ products, whatsappNumber, catalogMessage }
           <p className="shop-cart-empty">Your cart is empty. Add an item to start an order.</p>
         ) : (
           <ul className="shop-cart-items">
-            {cartItems.map(({ product, quantity }) => (
-              <li key={product.id}>
+            {cartItems.map(({ key, product, line }) => (
+              <li key={key}>
                 <div className="shop-cart-item-copy">
-                  <strong>{product.name}</strong>
-                  <span>{formatNaira(product.price_ngn * quantity)}</span>
+                  <strong>{product.name}{line.size ? ` · ${line.size}` : ""}</strong>
+                  <span>{formatNaira(product.price_ngn * line.quantity)}</span>
                 </div>
                 <div className="shop-quantity-control" aria-label={`Quantity for ${product.name}`}>
-                  <button type="button" aria-label={`Remove one ${product.name}`} onClick={() => changeQuantity(product.id, -1)}>−</button>
-                  <span>{quantity}</span>
-                  <button type="button" aria-label={`Add one ${product.name}`} onClick={() => changeQuantity(product.id, 1)}>+</button>
+                  <button type="button" aria-label={`Remove one ${product.name}`} onClick={() => changeQuantity(key, -1)}>−</button>
+                  <span>{line.quantity}</span>
+                  <button type="button" aria-label={`Add one ${product.name}`} onClick={() => changeQuantity(key, 1)}>+</button>
                 </div>
               </li>
             ))}
@@ -182,7 +232,23 @@ export default function ShopCatalog({ products, whatsappNumber, catalogMessage }
         >
           Chat on WhatsApp to order <b aria-hidden="true">↗</b>
         </a>
-        <p className="shop-cart-disclaimer">Subtotal is in NGN and excludes delivery. BME will confirm stock, options, delivery, and payment in WhatsApp. No payment is taken on this site.</p>
+        <a
+          className={`button button-ghost shop-transfer-button${itemCount === 0 ? " is-disabled" : ""}`}
+          href={itemCount > 0 ? transferHref : undefined}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-disabled={itemCount === 0}
+          onClick={(event) => {
+            if (itemCount === 0) event.preventDefault();
+          }}
+        >
+          Request bank transfer details <b aria-hidden="true">↗</b>
+        </a>
+        <div className="shop-payment-notice" role="note">
+          <strong>Payment information</strong>
+          <p>Bank transfer is available after BME confirms your order and sends official payment details. Card payment is coming soon. Please don’t transfer until BME confirms the total and account details. This site does not collect payment.</p>
+        </div>
+        <p className="shop-cart-disclaimer">Subtotal is in NGN and excludes delivery. BME confirms stock, size options, delivery fee, and payment instructions in WhatsApp.</p>
         {cartNotice && <p className="shop-cart-notice" role="status">{cartNotice}</p>}
       </aside>
     </div>

@@ -140,15 +140,15 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       secondaryHref: "/coach",
     },
     programs: {
-      eyebrow: "Find your way in",
-      title: "Move more. Feel more you.",
+      eyebrow: "BME gym programmes",
+      title: "Train for strength, stamina and mobility.",
       scheduleLabel: "Daily sessions",
       scheduleTime: "7:00–9:00 AM",
       items: [
-        { number: "01", title: "Aerobics", text: "Get your heart moving, build stamina, and find joy in moving together.", link: "Move with us", href: "/fitness" },
-        { number: "02", title: "Strength", text: "Build practical strength at your pace, with guidance for every level.", link: "Build strength", href: "/fitness" },
-        { number: "03", title: "Yoga", text: "Make time for mobility, balance, breath, and a calmer mind.", link: "Find your balance", href: "/fitness" },
-        { number: "04", title: "BME Talks", text: "Learn the essentials of training, recovery, and habits that support wellbeing.", link: "Learn with BME", href: "/talks" },
+        { number: "01", title: "Aerobics", text: "A group cardio workout with repeated movements to build stamina and get your heart moving. Choose a comfortable pace; ask BME about class format and current availability.", link: "Explore aerobics", href: "/fitness" },
+        { number: "02", title: "Strength training", text: "Practise resistance exercises to build practical strength and confidence. Beginners can ask staff for help choosing a suitable starting point and checking their form.", link: "Explore strength training", href: "/fitness" },
+        { number: "03", title: "Yoga and mobility", text: "Use mindful movement, balance, flexibility and breathing to support mobility and recovery. Ask BME which group or beginner-friendly options are currently available.", link: "Explore yoga and mobility", href: "/fitness" },
+        { number: "04", title: "Personal coaching", text: "Get one-to-one guidance around your fitness goals and training routine. Coaching is enquiry-based; confirm the coach, schedule, availability and price with BME.", link: "Ask about coaching", href: "/coach" },
       ],
     },
     membership: {
@@ -211,7 +211,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     fitness: {
       eyebrow: "BME fitness",
       title: "Build a stronger body.",
-      lead: "Group fitness is one part of BME’s Body, Mind, Energy approach. Start with movement that fits your level and build sustainable routines over time.",
+      lead: "Start simply with group aerobics, strength training or yoga and mobility. Choose a gym access plan that fits your schedule, then ask BME to confirm the class timetable and the right starting point for you.",
       imageUrl: "",
     },
     wellness: {
