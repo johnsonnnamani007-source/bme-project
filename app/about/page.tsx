@@ -35,19 +35,18 @@ export default function AboutPage() {
         </article>
       </div>
       <section className="category-feature">
-        <h2>Inclusive by design.</h2>
-        <p>BME’s philosophy is intended to welcome people across borders, nationalities, religions, and beliefs. The brand sees human wholeness as something people can explore without being limited to a single identity.</p>
-        <p>Fitness and wellbeing can be a shared starting point: each person brings their own experience, goals, and perspective.</p>
+        <h2>A practical philosophy for the whole person.</h2>
+        <p>BME brings Body, Mind, and Energy together as three connected dimensions of everyday wellbeing: physical movement and care, awareness and learning, and the habits that support vitality and direction.</p>
+        <p>The approach is inclusive across borders, nationalities, religions, and beliefs. People can engage with BME through practical fitness, reflection, education, or community, bringing their own goals and perspective.</p>
       </section>
       <section className="category-subsection">
-        <p className="eyebrow"><span /> A connected ecosystem</p>
-        <h2>More than one place to begin.</h2>
-        <p className="category-subsection-copy">The physical fitness centre is one part of BME. The wider vision connects in-person services with products, education, media, community, and digital experiences as they become available.</p>
+        <p className="eyebrow"><span /> Purpose and direction</p>
+        <h2>Make wellbeing easier to practise and keep learning.</h2>
         <div className="prose-columns">
-          <p>BME Fitness &amp; Wellness is being developed as a connected brand rather than a single-purpose gym. Visitors can explore group fitness, membership, coaching enquiries, wellness education, and the product catalogue.</p>
-          <p>Some catalogue areas are still planned. Each section identifies whether an item is available, enquiry-only, coming soon, or future development, so visitors can understand what they can access today.</p>
+          <p>BME’s purpose is to create welcoming ways for people to move, learn, reflect, and build sustainable routines. The fitness centre is one starting point; the wider vision also includes wellness, coaching, education, products, media, and community.</p>
+          <p>The site separates current membership information from enquiry-led and future ideas. When an activity is marked “Enquire” or “Coming soon,” contact BME to confirm availability rather than treating a catalogue description as a booking or promise.</p>
         </div>
-        <p className="member-form-note">Team and facility profiles will be added when official details are available.</p>
+        <p className="member-form-note">BME’s team, facilities, programmes, and partnerships will continue to grow. Contact the team for current service details and confirmed arrangements.</p>
         <div className="member-actions">
           <Link className="button button-primary" href="/fitness">Explore fitness <b>↗</b></Link>
           <Link className="button button-ghost" href="/education">Explore BME education</Link>

@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 };
 
 const otherFitness = [
-  "Personal training and fitness assessments",
-  "HIIT, cardio, dance fitness, and circuit training",
-  "Boxing, boot camps, and functional training",
-  "Mobility, core conditioning, and endurance training",
-  "Outdoor fitness, jogging, and walking groups",
+  "One-to-one personal training, fitness assessments, goal setting, and progress reviews",
+  "HIIT, aerobics, cardio, dance fitness, and circuit training",
+  "Boxing, functional training, boot camps, strength work, and weightlifting",
+  "Mobility, flexibility, core conditioning, and endurance training",
+  "Outdoor fitness, jogging, walking groups, and nature movement",
 ];
 
 export default async function FitnessPage() {
@@ -29,7 +29,7 @@ export default async function FitnessPage() {
       <div className="content-card-grid">
         {home.programs.items.map((item) => (
           <article className="content-card" key={item.title}>
-            <OfferingStatus>{item.href === "/coach" ? "Enquire" : "Available now"}</OfferingStatus>
+            <OfferingStatus>Enquire</OfferingStatus>
             <span>{item.number} · {item.href === "/coach" ? "PERSONAL COACHING" : "GROUP FITNESS"}</span>
             <h2>{item.title}</h2>
             <p>{item.text}</p>

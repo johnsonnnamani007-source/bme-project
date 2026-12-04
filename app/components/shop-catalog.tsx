@@ -22,7 +22,7 @@ const apparelSizes = ["XS", "S", "M", "L", "XL", "XXL"];
 function getSizeOptions(product: ShopProductView) {
   const name = `${product.name} ${product.slug}`.toLowerCase();
   if (/sock/.test(name)) return ["S/M", "L/XL"];
-  if (/short|hoodie|polo|shirt|tank|singlet|jogger|wear/.test(name)) return apparelSizes;
+  if (/short|hoodie|polo|shirt|tank|singlet|jogger|wear|legging|jersey|vest|sweater/.test(name)) return apparelSizes;
   return undefined;
 }
 

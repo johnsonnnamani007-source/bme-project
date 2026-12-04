@@ -38,7 +38,7 @@ export default async function ShopPage() {
       });
       if (error.code === "42P01" || error.code === "PGRST205") {
         products = starterShopProducts;
-        catalogMessage = "The admin catalogue is still being connected. These are the current reference prices; please confirm stock and options with BME on WhatsApp.";
+        catalogMessage = "The admin catalogue is still being connected. BME Wears prices shown are proposed 2027 retail prices; confirm the final price, stock, and options with BME on WhatsApp.";
       } else {
         catalogMessage = "The shop catalogue is temporarily unavailable. Please contact BME on WhatsApp for product information.";
       }
@@ -78,6 +78,7 @@ export default async function ShopPage() {
           <strong>Order through WhatsApp</strong>
           <span>Add products to your cart, review the estimated NGN subtotal, then send your order details to BME. Stock and delivery are confirmed before payment.</span>
         </div>
+        <p className="pricing-note">BME Wears prices shown here follow the proposed 2027 retail list. Please confirm the final price, size, colour, stock, and delivery with BME before payment.</p>
         <ShopCatalog products={products} whatsappNumber={contact.whatsapp} catalogMessage={catalogMessage} />
 
         <section className="category-subsection shop-catalogue" aria-labelledby="apparel-gallery-title">

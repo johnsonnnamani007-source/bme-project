@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryPage } from "../components/site-chrome";
-import { getBmeMapDirectionsUrl, getBmeMapEmbedUrl } from "../../lib/contact";
+import { getBmeMapDirectionsUrl, getBmeMapEmbedUrl, getBmeWhatsAppUrl } from "../../lib/contact";
 import { getPublicSiteContent } from "../../lib/site-content";
 
 export const metadata: Metadata = {
@@ -12,6 +12,10 @@ export default async function ContactPage() {
   const { settings, home } = await getPublicSiteContent();
   const directionsUrl = getBmeMapDirectionsUrl(settings.address);
   const mapEmbedUrl = getBmeMapEmbedUrl(settings.address);
+  const whatsappUrl = getBmeWhatsAppUrl(
+    settings.whatsapp,
+    "Hello BME, I’d like to make an enquiry. I’m interested in [membership / fitness / wellness / coaching / shop / partnership]. Please share the current details and next steps.",
+  );
   return (
     <CategoryPage
       pageKey="contact"
@@ -44,12 +48,13 @@ export default async function ContactPage() {
       <section className="category-subsection">
         <p className="eyebrow"><span /> Enquiries</p>
         <h2>Tell us what you’re looking for.</h2>
-        <p className="category-subsection-copy">Contact BME about membership, classes, personal coaching, yoga and wellness, products, BME Talks, education, or an organisational partnership. Include the service you are asking about and any preferred dates or times so the team can respond with relevant details.</p>
+        <p className="category-subsection-copy">Choose the route that suits you: call for a quick question, email for a detailed request, or message BME on WhatsApp about membership, classes, coaching, wellness, products, or a partnership. Say which service interests you and include any preferred dates or times so the team can respond with useful next steps.</p>
         <div className="prose-columns">
           <p>For class or membership questions, confirm the current schedule, access details, and how to attend before travelling. Classes are listed for {home.programs.scheduleTime}; availability and booking requirements should be checked directly.</p>
           <p>For products, include the item you are interested in and ask about current stock and delivery. Delivery fees are confirmed before dispatch. Prices and services not listed on the site are confirmed directly with BME.</p>
         </div>
         <div className="member-actions">
+          <a className="button button-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat with BME on WhatsApp <b>↗</b></a>
           <a className="button button-primary" href={`mailto:${settings.email}?subject=BME%20enquiry`}>Email BME <b>↗</b></a>
           <Link className="button button-ghost" href="/corporate-wellness">Corporate wellness</Link>
         </div>

@@ -6,6 +6,7 @@ import BmeLogo from "./bme-logo";
 const primaryNavigation = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
   { href: "/fitness", label: "Fitness" },
   { href: "/wellness", label: "Wellness" },
   { href: "/coach", label: "Talk to a coach" },
@@ -20,7 +21,6 @@ const moreNavigation = [
   { href: "/community", label: "Community" },
   { href: "/education", label: "Education" },
   { href: "/media", label: "Media" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
